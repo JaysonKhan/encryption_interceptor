@@ -1,4 +1,5 @@
 import 'dart:convert';
+
 import 'package:encrypt/encrypt.dart';
 
 class AESHelper {
@@ -8,7 +9,7 @@ class AESHelper {
   AESHelper(String secretKey)
       : key = Key.fromUtf8(secretKey.padRight(32, 'x')),
         // 32-byte key
-        iv = IV.fromLength(16); // 16-byte IV
+        iv = IV.fromUtf8((secretKey * 16).substring(0, 16)); // 16-byte IV
 
   /// So‘rov ma’lumotlarini shifrlaydi
   String encrypt(String text) {
